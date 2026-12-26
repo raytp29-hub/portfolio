@@ -50,8 +50,8 @@ export const PROJECTS: Project[] = [
       "Geographic analysis revealed Sud-Est as the strongest opportunity zone — only 15 restaurants but the highest avg. rating (4.50) vs. 71 in the saturated historic center",
       "Analyzed 2,599 menu items across 30 restaurants, exposing the $$$$ premium tier as largely cosmetic (€13.21 vs €13.05 avg. dish price)",
     ],
-    repoUrl: "https://github.com/raytp29-hub/restaurant_anlysis.git",
-    demoUrl: "https://app.powerbi.com/view?r=eyJrIjoiZTk1MWE5NjUtMGVmMS00NjU4LTg0ZmEtYTQ4NWExMGJmNWZhIiwidCI6Ijc0NTkwNTUzLTkzMjYtNDE4Yi04MDA2LTI4ODQzNjhjYTNmMiJ9",
+    repoUrl: "https://github.com/raytp29-hub/restaurant_analysis",
+    demoUrl: "https://app.powerbi.com/view?r=eyJrIjoiNjk0OWViNzUtZDFkYy00MjkyLTlmMGEtMTNmNWEwMTAwN2Q4IiwidCI6Ijc0NTkwNTUzLTkzMjYtNDE4Yi04MDA2LTI4ODQzNjhjYTNmMiJ9",
     id: "P-001",
     year: "2025",
     
