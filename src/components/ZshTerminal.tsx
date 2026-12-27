@@ -1,6 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+
+import { PROJECTS } from "../data/projects";
+import { SKILLS } from "../data/skills";
 
 type ZshTerminalProps = {
+  onReveal: () => void;
   onComplete: () => void;
 };
 
@@ -12,19 +16,52 @@ type Line = {
   bar?: string;
 };
 
-function ZshTerminal({ onComplete }: ZshTerminalProps) {
+function ZshTerminal({ onReveal, onComplete }: ZshTerminalProps) {
+  const frame = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const panel = frame.current!;
+    const body = content.current!;
+    const fit = () => {
+      const height = body.offsetHeight;
+      panel.style.height = height + "px";
+      panel.style.transform = "scale(" + Math.min(1, (window.innerHeight - 32) / height) + ")";
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(body);
+    window.addEventListener("resize", fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
   const [lines, setLines] = useState<Line[]>([]);
   const [bars, setBars] = useState<Record<string, number>>({});
   const [dissolving, setDissolving] = useState(false);
   const t = (ms: number) => ms * 0.45;
   
 
+  function animateBar(id: string) {
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.random() * 20 + 8;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+      }
+      setBars((prev) => ({ ...prev, [id]: Math.min(progress, 100) }));
+    }, 18);
+    return interval;
+  }
+
   useEffect(() => {
     const seq: Line[] = [
       { d: t(200), type: "prompt", cmd: "biagio --init portfolio" },
       { d: t(700), type: "blank" },
       { d: t(850), type: "ascii" },
-      { d: t(1200), type: "info", text: "  runtime  React 19 · Canvas · Vite 6" },
+      { d: t(1200), type: "info", text: "  runtime  React 19 · Canvas · Vite 8" },
       {
         d: t(1450),
         type: "info",
@@ -45,7 +82,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
         text: "  ✔ GaussianEngine · ProjectCards · SkillBars",
       },
       { d: t(4150), type: "step", text: "▶ Loading assets…", bar: "assets" },
-      { d: t(4900), type: "done", text: "  ✔ 4 projects · 6 skills · ready" },
+      { d: t(4900), type: "done", text: `  ✔ ${PROJECTS.length} projects · ${SKILLS.length} skills · ready` },
       { d: t(5200), type: "blank" },
       { d: t(5400), type: "prompt", cmd: "launch --mode=interactive" },
     ];
@@ -56,28 +93,22 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
       timers.push(
         setTimeout(() => {
           setLines((prev) => [...prev, item]);
-          if (item.bar) animateBar(item.bar);
+          if (item.bar) timers.push(animateBar(item.bar));
         }, item.d),
       );
     });
 
     timers.push(setTimeout(() => setDissolving(true), t(5900)));
-    timers.push(setTimeout(() => onComplete(), t(7200)));
 
     return () => timers.forEach(clearTimeout);
-  }, [onComplete]);
+  }, []);
 
-  const animateBar = (id: string) => {
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += Math.random() * 20 + 8;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(interval);
-      }
-      setBars((prev) => ({ ...prev, [id]: Math.min(progress, 100) }));
-    }, 40);
-  };
+  useEffect(() => {
+    if (!dissolving) return;
+    onReveal();
+    const timer = window.setTimeout(onComplete, t(7200) - t(5900));
+    return () => clearTimeout(timer);
+  }, [dissolving, onReveal, onComplete]);
 
   const renderLine = (line: Line, i: number) => {
     if (line.type === "blank") return <div key={i} style={{ height: 12 }} />;
@@ -88,7 +119,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
           <pre
             style={{
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: 11,
+              fontSize: "clamp(8px,2.7vw,11px)",
               lineHeight: 1.4,
               color: "#e0e0e0",
               margin: "4px 0 8px",
@@ -114,14 +145,14 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
             opacity: 0,
             display: "flex",
             alignItems: "center",
-            gap: 0,
+            gap: 0, flexWrap: "wrap",
             marginBottom: 2,
             marginTop: 2,
           }}
         >
           <span
             style={{
-              background: "#6c5ce7",
+              background: "#ce3518",
               color: "#fff",
               padding: "1px 10px 1px 8px",
               fontSize: 12,
@@ -134,7 +165,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
           </span>
           <span
             style={{
-              background: "#00b894",
+              background: "#ff8867",
               color: "#1a1a1a",
               padding: "1px 10px",
               fontSize: 12,
@@ -146,7 +177,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
           </span>
           <span
             style={{
-              background: "#0984e3",
+              background: "#554943",
               color: "#fff",
               padding: "1px 10px",
               fontSize: 12,
@@ -159,7 +190,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
           </span>
           <span
             style={{
-              color: "#00b894",
+              color: "#ff8867",
               fontSize: 14,
               margin: "0 6px",
               fontFamily: "'JetBrains Mono', monospace",
@@ -181,9 +212,9 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
     }
 
     const colorMap: Record<string, string> = {
-      info: "#888",
+      info: "#aaa",
       step: "#b0b0b0",
-      done: "#00b894",
+      done: "#ff8867",
     };
 
     return (
@@ -222,8 +253,8 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
                 borderRadius: 2,
                 background:
                   bars[line.bar] >= 100
-                    ? "#00b894"
-                    : "linear-gradient(90deg, #6c5ce7, #0984e3)",
+                    ? "#ff8867"
+                    : "linear-gradient(90deg, #ce3518, #554943)",
                 transition: "width 0.06s linear, background 0.3s",
               }}
             />
@@ -239,25 +270,28 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "#1a1a1a",
+        background: "#f6f3eb",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         opacity: dissolving ? 0 : 1,
         transform: dissolving ? "scale(1.02)" : "scale(1)",
         transition:
-          "opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1)",
+          "opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1)",
         pointerEvents: dissolving ? "none" : "auto",
       }}
     >
-      <div
+      <div ref={frame} style={{
+        height: 100, overflow: "hidden", width: "min(580px, 92vw)",
+        transition: "height .12s ease-out, transform .12s ease-out",
+        boxShadow: "8px 8px #ce3518",
+      }}>
+      <div ref={content}
         style={{
           background: "#212121",
           border: "1px solid #333",
-          borderRadius: 10,
-          width: "min(580px, 92vw)",
-          overflow: "hidden",
-          boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
+          borderRadius: 2,
+
         }}
       >
         {/* Title bar */}
@@ -299,13 +333,14 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
             style={{
               fontFamily: "'DM Sans', sans-serif",
               fontSize: 12,
-              color: "#666",
+              color: "#ccc",
               marginLeft: 16,
               fontWeight: 500,
             }}
           >
             biagio — zsh — 80×24
           </span>
+          <button onClick={() => setDissolving(true)} style={{marginLeft:"auto", color:"#ff8867"}}>Skip ↗</button>
         </div>
 
         {/* Terminal body */}
@@ -313,7 +348,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
           style={{
             padding: "16px 20px 20px",
             fontFamily: "'JetBrains Mono', monospace",
-            minHeight: 280,
+            minHeight: 75,
           }}
         >
           {lines.map((l, i) => renderLine(l, i))}
@@ -329,6 +364,7 @@ function ZshTerminal({ onComplete }: ZshTerminalProps) {
             }}
           />
         </div>
+      </div>
       </div>
     </div>
   );

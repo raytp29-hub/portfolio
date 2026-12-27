@@ -1,0 +1,65 @@
+.portfolio .example {
+  position: relative;
+  margin-bottom: 32px;
+  animation: skillFade .4s;
+}
+.example > button {
+  position: absolute;
+  right: 16px;
+  top: 4px;
+  color: var(--red);
+  z-index: 1;
+}
+.workspace {
+  border: 1px solid var(--ink);
+  font: 14px/1.6 'JetBrains Mono', monospace;
+  background: #edeae1;
+}
+.workspace .file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  font-size: 13px;
+  border-bottom: 1px solid;
+}
+.workspace .file::before { content: ''; width: 10px; height: 10px; background: var(--red); }
+.editor { position: relative; background: var(--ink); color: var(--paper); padding: 22px 4% 48px; }
+.editor pre { white-space: pre-wrap; font: inherit; }
+.editor .comment { color: #85b876; }
+.editor .string { color: #ce9178; }
+.editor .number { color: #b5cea8; }
+.editor .keyword { color: #569cd6; }
+.editor .control { color: #c586c0; }
+.editor .type { color: #4ec9b0; }
+.editor .method { color: #dcdcaa; }
+.editor .name { color: #9cdcfe; }
+.editor .bracket { color: #ffd700; }
+.editor i { position: absolute; width: .55em; height: 1.4em; background: #ff7957; animation: cBlink .9s infinite; }
+.editor .unwritten { visibility: hidden; }
+.editor button { position: absolute; right: 16px; bottom: 0; color: #ff977e; }
+.workspace table { width: 100%; border-collapse: collapse; }
+.workspace :is(td, th) { padding: 8px 2%; text-align: left; border-bottom: 1px solid var(--rule); }
+.workspace th { background: var(--red); color: white; }
+.workspace tr, .board > div > div { animation: skillFade .45s backwards; }
+.results.pending { visibility: hidden; }
+.results.pending tr { animation-play-state: paused; }
+.workspace td:last-child { color: var(--red); }
+.board, .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.board, .dashboard { padding: 4%; }
+.board > div > div { padding: 12px 0; border-top: 1px solid var(--rule); font: 500 16px 'DM Sans', sans-serif; }
+.workspace small { margin-bottom: 12px; }
+.dashboard dl { justify-content: space-around; border-bottom: 1px solid; }
+.dashboard dd { font: 44px 'Instrument Serif', Georgia, serif; }
+.charts { grid-template-columns: 1fr 1fr; }
+.charts svg { width: 100%; max-height: 150px; margin-bottom: 16px; }
+.charts polyline { stroke: var(--red); fill: none; stroke-dasharray: 1; animation: draw 1.6s; }
+.charts i { display: block; background: var(--red); height: 12px; margin-bottom: 10px; transform-origin: left; animation: extend .9s backwards; }
+@media (max-width: 650px) {
+  .board, .charts { grid-template-columns: 1fr; }
+  .workspace { font-size: 12px; }
+  .workspace :is(td, th) { padding: 7px 4px; }
+  .workspace td:last-child { white-space: nowrap; }
+  .workspace .file { font-size: 11px; gap: 6px; padding: 16px 8px; }
+  .example > button { font-size: 11px; right: 8px; }
+}

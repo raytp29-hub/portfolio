@@ -43,12 +43,13 @@ export const PROJECTS: Project[] = [
     slug: "catania-restaurant-market",
     title: "Catania Restaurant Market Analysis",
     tags: ["Python", "SQL", "Power BI", "Web Scraping"],
-    context: "End-to-end market intelligence pipeline for Catania's restaurant sector: automated TripAdvisor scraping with Scrapy, geocoding with Nominatim, PostgreSQL storage, and a 2-page interactive Power BI dashboard built on a star schema — designed to support a real investment decision on where and how to open a new restaurant.",
+    context: "End-to-end analysis of 230 restaurants in Catania: TripAdvisor data collected with Scrapy, enriched with Overture Maps, stored in PostgreSQL and modeled as a star schema in a 6-page interactive Power BI dashboard. It shows where competition is concentrated and what sets restaurants apart.",
     results: [
-      "Italian Seafood dominates with 76 restaurants (33% of market), while the $$–$$$ tier is oversaturated at 70% market share with the lowest avg. rating (4.36)",
-      "Identified 3 underserved high-demand niches: Seafood Mediterranean, Asian Thai, and Dessert Italian",
-      "Geographic analysis revealed Sud-Est as the strongest opportunity zone — only 15 restaurants but the highest avg. rating (4.50) vs. 71 in the saturated historic center",
-      "Analyzed 2,599 menu items across 30 restaurants, exposing the $$$$ premium tier as largely cosmetic (€13.21 vs €13.05 avg. dish price)",
+      "33% of restaurants (76 of 230) combine Italian cuisine and seafood, with no rating edge over the others (4.40 vs 4.38)",
+      "Visibility, not rating, separates restaurants: the top 10% collect 42% of all 129,947 reviews",
+      "Price does not explain success: no significant correlation with rating or review count across 26 full menus",
+      "Three postcodes hold 65% of the 218 restaurants with a known postcode",
+      "Pistachio is as common as potato: each is named in 19 of 26 full menus",
     ],
     repoUrl: "https://github.com/raytp29-hub/restaurant_analysis",
     demoUrl: "https://app.powerbi.com/view?r=eyJrIjoiNjk0OWViNzUtZDFkYy00MjkyLTlmMGEtMTNmNWEwMTAwN2Q4IiwidCI6Ijc0NTkwNTUzLTkzMjYtNDE4Yi04MDA2LTI4ODQzNjhjYTNmMiJ9",
@@ -102,6 +103,13 @@ export const PROJECTS: Project[] = [
     id: "P-004",
     year: "2026",
     title: "Palio d'Ateneo 2026 — Brand Identity",
+    screenshots: [
+      "/screenshots/palio-tee.svg",
+      "/screenshots/palio-tote.svg",
+      "/screenshots/palio-bottle.svg",
+
+      "/screenshots/color_guide.png",
+    ],
     tags: ["CorelDRAW", "Branding", "Design System"],
     context:
       "Complete visual identity for the 21st Palio d'Ateneo UniCT/CUS, from concept to production across digital and print media.",
